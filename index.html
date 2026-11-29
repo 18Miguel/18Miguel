@@ -25,6 +25,94 @@
       --font-editorial: "Cormorant Garamond", serif;
     }
   </style>
+  <style media="print">
+    @page { size: A4; margin: 10mm 12mm; }
+
+    html, body {
+      background: #fff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    main {
+      margin: 0;
+      padding: 0;
+      max-width: none;
+      overflow: visible;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    #decorative-journal-border,
+    body > p { display: none; }
+
+    .text-sm { font-size: 12px; }
+    .text-xs { font-size: 10px; }
+    [class*="text-[10px]"],
+    [class*="text-[9px]"] { font-size: 8px; }
+
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.15rem; line-height: 1.1; }
+
+    header { padding-bottom: .75rem; }
+    header > div:first-child { margin-bottom: .5rem; }
+    header > p:nth-of-type(1) { margin-bottom: .25rem; }
+    header > p:nth-of-type(2) { margin-top: .25rem; font-size: 1rem; }
+    header > div:last-child { margin-top: .5rem; font-size: 9px; }
+
+    section { padding-block: .7rem; }
+    section > :first-child { break-after: avoid; margin-bottom: .5rem; }
+    section > div:first-child > p { margin-bottom: .1rem; }
+    div[data-divider] { display: none; }
+
+    article,
+    section[aria-labelledby="introduction"] {
+      grid-template-columns: 120px 1fr;
+      column-gap: 1rem;
+      row-gap: .25rem;
+    }
+    section[aria-labelledby="certifications"] article {
+      grid-template-columns: 50px 1fr;
+    }
+
+    .leading-6, .leading-7 { line-height: 1.4; }
+    section[aria-labelledby="introduction"] > p { line-height: 1.45; }
+    ul.list-disc { margin-top: .35rem; }
+    ul.list-disc > li { margin: 0 0 .2rem; }
+
+    .space-y-9, .space-y-7, .space-y-6 {
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+    }
+    .space-y-9 > *, .space-y-7 > *, .space-y-6 > * { margin: 0; }
+
+    section[aria-labelledby="skills"] > div:last-child {
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+    }
+    section[aria-labelledby="skills"] > div:last-child > div {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 0 1rem;
+      align-items: start;
+    }
+    section[aria-labelledby="skills"] h3 { margin: .2rem 0 0; }
+    section[aria-labelledby="skills"] ul { gap: .25rem; }
+    section[aria-labelledby="skills"] li { padding: 0; padding-right: 4px; font-size: 8.5px; border-width: 0; &:not(:last-child) { border-right-width: 1px; } }
+
+    dl { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+    dl > div { margin: 0; padding: 0; border: 0; gap: .5rem; }
+
+    footer { margin-top: 0; padding-top: .5rem; }
+    footer > p:first-child { font-size: 1rem; }
+    footer > p:last-child { margin-top: .25rem; }
+
+    article, li, dl > div { break-inside: avoid; }
+    .space-y-9 > article:first-child { break-inside: auto; } /* long first job may split */
+    section[aria-labelledby="skills"] > div:last-child > div { break-inside: avoid; }
+  </style>
 </head>
 
 <body class="min-h-screen bg-line/80 font-journal text-ink antialiased snap-y snap-proximity scroll-pt-6">
@@ -209,7 +297,7 @@
             </div>
           </article>
 
-          <div aria-hidden="true" class="border-t border-dotted border-line"></div>
+          <div data-divider aria-hidden="true" class="border-t border-dotted border-line"></div>
 
           <article class="grid gap-3 sm:grid-cols-[200px_1fr] sm:gap-8">
             <p class="pt-1 text-xs italic text-faded">
@@ -248,7 +336,7 @@
             </div>
           </article>
 
-          <div aria-hidden="true" class="border-t border-dotted border-line"></div>
+          <div data-divider aria-hidden="true" class="border-t border-dotted border-line"></div>
 
           <article class="grid gap-3 sm:grid-cols-[200px_1fr] sm:gap-8">
             <p class="pt-1 text-xs italic text-faded">
@@ -333,7 +421,7 @@
             </div>
           </article>
 
-          <div aria-hidden="true" class="border-t border-dotted border-line"></div>
+          <div data-divider aria-hidden="true" class="border-t border-dotted border-line"></div>
 
           <article class="grid gap-2 sm:grid-cols-[200px_1fr] sm:gap-8">
             <p class="pt-1 text-xs italic text-faded">
@@ -567,7 +655,7 @@
             </div>
           </article>
 
-          <div aria-hidden="true" class="border-t border-dotted border-line"></div>
+          <div data-divider aria-hidden="true" class="border-t border-dotted border-line"></div>
 
           <article class="grid gap-2 sm:grid-cols-[80px_1fr] sm:gap-8">
             <p class="text-xs italic text-faded">2020</p>
@@ -583,7 +671,7 @@
             </div>
           </article>
 
-          <div aria-hidden="true" class="border-t border-dotted border-line"></div>
+          <div data-divider aria-hidden="true" class="border-t border-dotted border-line"></div>
 
           <article class="grid gap-2 sm:grid-cols-[80px_1fr] sm:gap-8">
             <p class="text-xs italic text-faded">2020</p>
