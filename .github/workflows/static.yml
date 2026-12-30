@@ -39,7 +39,12 @@ jobs:
         with:
           node-version: 24
       - name: Run tests
-        run: node --test "tests/*.test.js"
+        # One reporter writes to the log, the other to the run's summary page
+        run: >
+          node --test
+          --test-reporter=spec --test-reporter-destination=stdout
+          --test-reporter=./tests/summary-reporter.js --test-reporter-destination="$GITHUB_STEP_SUMMARY"
+          "tests/*.test.js"
 
   deploy:
     needs: test
