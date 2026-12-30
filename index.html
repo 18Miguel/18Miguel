@@ -1,712 +1,348 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-scene-needs="(min-height: 35em), (pointer: coarse)">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Curriculum Vitæ of Miguel Neves, Software Engineer based in Coimbra, Portugal." />
-  <link rel="icon" type="image/x-icon" href="https://raw.githubusercontent.com/18Miguel/18Miguel/main/cv-favicon.ico">
-  <title>Miguel Neves - Curriculum Vitæ</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miguel Neves - Software Engineer</title>
+<meta name="description" content="Miguel Neves, software engineer in Coimbra, Portugal, with 3+ years of experience in web apps and component libraries.">
+<meta property="og:title" content="Miguel Neves, Software Engineer">
+<meta property="og:description" content="3+ years of experience in web apps and component libraries. Open to new work, hybrid from Coimbra, Portugal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://18miguel.github.io/18Miguel/">
+<link rel="icon" href="cv-favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Before the first paint: the saved edition, or the one the device asks for. scripts/preferences.js follows the same rule.
+  (() => {
+    const { dataset } = document.documentElement
+    let saved; try { saved = localStorage.getItem('edition') } catch {}
+    dataset.edition = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'evening' : 'morning')
 
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" />
-
-  <style type="text/tailwindcss">
-    @theme {
-      --color-paper: #f3ecd9;
-      --color-ink: #302e25;
-      --color-faded: #6d6756;
-      --color-olive: #62684a;
-      --color-line: #c9bea5;
-
-      --font-journal: "Libre Baskerville", serif;
-      --font-editorial: "Cormorant Garamond", serif;
-    }
-  </style>
-  <style media="print">
-    @page { size: A4; margin: 10mm 12mm; }
-
-    html, body {
-      background: #fff;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-
-    main {
-      margin: 0;
-      padding: 0;
-      max-width: none;
-      overflow: visible;
-      background: transparent;
-      box-shadow: none;
-    }
-
-    #decorative-journal-border,
-    body > p { display: none; }
-
-    .text-sm { font-size: 12px; }
-    .text-xs { font-size: 10px; }
-    [class*="text-[10px]"],
-    [class*="text-[9px]"] { font-size: 8px; }
-
-    h1 { font-size: 2.2rem; }
-    h2 { font-size: 1.15rem; line-height: 1.1; }
-
-    header { padding-bottom: .75rem; }
-    header > div:first-child { margin-bottom: .5rem; }
-    header > p:nth-of-type(1) { margin-bottom: .25rem; }
-    header > p:nth-of-type(2) { margin-top: .25rem; font-size: 1rem; }
-    header > div:last-child { margin-top: .5rem; font-size: 9px; }
-
-    section { padding-block: .7rem; }
-    section > :first-child { break-after: avoid; margin-bottom: .5rem; }
-    section > div:first-child > p { margin-bottom: .1rem; }
-    div[data-divider] { display: none; }
-
-    article,
-    section[aria-labelledby="introduction"] {
-      grid-template-columns: 120px 1fr;
-      column-gap: 1rem;
-      row-gap: .25rem;
-    }
-    section[aria-labelledby="certifications"] article {
-      grid-template-columns: 50px 1fr;
-    }
-
-    .leading-6, .leading-7 { line-height: 1.4; }
-    section[aria-labelledby="introduction"] > p { line-height: 1.45; }
-    ul.list-disc { margin-top: .35rem; }
-    ul.list-disc > li { margin: 0 0 .2rem; }
-
-    .space-y-9, .space-y-7, .space-y-6 {
-      display: flex;
-      flex-direction: column;
-      gap: .55rem;
-    }
-    .space-y-9 > *, .space-y-7 > *, .space-y-6 > * { margin: 0; }
-
-    section[aria-labelledby="skills"] > div:last-child {
-      display: flex;
-      flex-direction: column;
-      gap: .35rem;
-    }
-    section[aria-labelledby="skills"] > div:last-child > div {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 0 1rem;
-      align-items: start;
-    }
-    section[aria-labelledby="skills"] h3 { margin: .2rem 0 0; }
-    section[aria-labelledby="skills"] ul { gap: .25rem; }
-    section[aria-labelledby="skills"] li { padding: 0; padding-right: 4px; font-size: 8.5px; border-width: 0; &:not(:last-child) { border-right-width: 1px; } }
-
-    dl { display: flex; flex-wrap: wrap; gap: 0 2rem; }
-    dl > div { margin: 0; padding: 0; border: 0; gap: .5rem; }
-
-    footer { margin-top: 0; padding-top: .5rem; }
-    footer > p:first-child { font-size: 1rem; }
-    footer > p:last-child { margin-top: .25rem; }
-
-    article, li, dl > div { break-inside: avoid; }
-    .space-y-9 > article:first-child { break-inside: auto; } /* long first job may split */
-    section[aria-labelledby="skills"] > div:last-child > div { break-inside: avoid; }
-  </style>
+    // Hold the scene's place while its scripts load. If they never start, the document stands on its own.
+    dataset.controls = 'starting'
+    if (matchMedia(dataset.sceneNeeds).matches) dataset.scene = 'starting'
+    document.addEventListener('DOMContentLoaded', () => {
+      if (dataset.controls === 'starting') delete dataset.controls
+      if (dataset.scene === 'starting') delete dataset.scene
+    })
+  })()
+</script>
+<script type="module" src="scripts/main.js"></script>
 </head>
+<body>
+<a class="skip" href="#experience">Skip to my experience</a>
 
-<body class="min-h-screen bg-line/80 font-journal text-ink antialiased snap-y snap-proximity scroll-pt-6">
+<nav class="bar glass" aria-label="Main">
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="mailto:miguel.ferreira.neves.pro@gmail.com">Email Me</a>
+  <button id="edition" type="button" role="switch" aria-checked="false" aria-label="Evening edition"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.800v2.400M2.800 12h2.400M18.800 12h2.400M5.500 5.500l1.700 1.700M16.800 16.800l1.700 1.700M5.500 18.500l1.700-1.700M16.800 7.200l1.700-1.700"/></g><path class="moon" d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700Z"/></svg></button>
+</nav>
 
-  <main class="relative mx-auto my-6 max-w-4xl overflow-hidden bg-paper px-7 py-10 shadow-2xl sm:my-12 sm:px-14 sm:py-14">
-
-    <div id="decorative-journal-border" aria-hidden="true" class="pointer-events-none absolute inset-3 border border-line sm:inset-5"></div>
-
-    <div class="relative z-10">
-
-      <!-- Header -->
-      <header class="border-b-2 border-ink pb-8">
-        <div class="mb-8 flex flex-wrap justify-between gap-4 text-[9px] uppercase tracking-[0.15em] text-faded sm:text-[10px] sm:tracking-[0.25em]">
-          <span>Professional Archive</span>
-          <span>Vol. III — 2026</span>
+<main>
+  <section id="top">
+    <div class="beside" id="hello">
+      <span class="portrait" role="img" aria-label="Miguel as a 3D character: swept-back brown hair, clear glasses and a black turtleneck, holding a laptop that shows this page"></span>
+      <div class="words">
+        <h1>Miguel Neves</h1>
+        <p class="role">Software Engineer</p>
+        <p class="facts">3+ years of experience. <br>Open to new work, hybrid from Coimbra, Portugal.</p>
+        <p class="print contact">miguel.ferreira.neves.pro@gmail.com · linkedin.com/in/miguelf-neves · github.com/18Miguel · 18miguel.github.io/18Miguel</p>
+        <div class="actions">
+          <a class="button main" href="mailto:miguel.ferreira.neves.pro@gmail.com">Email Me</a>
+          <a class="button" href="https://www.linkedin.com/in/miguelf-neves/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a>
+          <a class="button" href="https://github.com/18Miguel/" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GitHub</a>
         </div>
-
-        <p class="mb-4 text-center text-xs uppercase tracking-[0.3em] text-olive">
-          Curriculum Vitæ
-        </p>
-
-        <h1 class="text-center font-editorial text-6xl leading-none tracking-tight sm:text-8xl">
-          Miguel Neves
-        </h1>
-
-        <p class="mt-5 text-center font-editorial text-2xl italic text-faded sm:text-3xl">
-          Software Engineer
-        </p>
-
-        <div class="mt-8 flex flex-wrap justify-center gap-x-3 gap-y-3 text-[10px] text-faded sm:gap-x-4 sm:text-xs">
-          <span>Coimbra, Portugal</span>
-
-          <span aria-hidden="true" class="text-olive">✦</span>
-
-          <a
-            href="mailto:miguel.ferreira.neves.pro@gmail.com"
-            class="break-all underline underline-offset-4 hover:text-olive focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive"
-          >
-            Email
-          </a>
-
-          <span aria-hidden="true" class="text-olive">✦</span>
-
-          <a
-            href="https://www.linkedin.com/in/miguelf-neves/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="break-all underline underline-offset-4 hover:text-olive focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive"
-          >
-            LinkedIn
-          </a>
-
-          <span aria-hidden="true" class="text-olive">✦</span>
-
-          <a
-            href="https://github.com/18Miguel/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="break-all underline underline-offset-4 hover:text-olive focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive"
-          >
-            GitHub
-          </a>
-        </div>
-      </header>
-
-      <!-- Profile -->
-      <section
-        aria-labelledby="introduction"
-        class="grid gap-5 border-b border-line py-8 sm:grid-cols-[200px_1fr] sm:gap-10"
-      >
-        <div>
-          <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-olive">
-            01 / Profile
-          </p>
-
-          <h2
-            id="introduction"
-            tabindex="-1"
-            class="font-editorial text-3xl focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive sm:text-4xl snap-start scroll-mt-12"
-          >
-            <a
-              href="#introduction"
-              class="focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive"
-              aria-label="Introduction - section permalink"
-            >
-              Introduction
-            </a>
-          </h2>
-        </div>
-
-        <p class="text-sm leading-7 text-pretty text-[#514c3f]">
-          Software Engineer with <strong>3+ years of professional experience</strong> building and maintaining web applications, primarily using
-          JavaScript, TypeScript, React and Next.js. Experienced in developing complex frontend functionality, integrating APIs,
-          automated testing, and CI/CD. Hands-on experience with AI-assisted development, including Claude Code skills and agents for the team.
-          Background in full-stack development with C#/.NET, and experience working in Agile teams, including Scrum Master responsibilities.
-        </p>
-      </section>
-
-      <!-- Experience -->
-      <section
-        aria-labelledby="experience"
-        class="border-b border-line py-8"
-      >
-        <div class="mb-7">
-          <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-olive">
-            02 / Professional Record
-          </p>
-
-          <h2
-            id="experience"
-            tabindex="-1"
-            class="font-editorial text-3xl focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive sm:text-4xl snap-start scroll-mt-12"
-          >
-            <a
-              href="#experience"
-              class="focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive"
-              aria-label="Experience - section permalink"
-            >
-              Experience
-            </a>
-          </h2>
-        </div>
-
-        <div class="space-y-9">
-
-          <article class="grid gap-3 sm:grid-cols-[200px_1fr] sm:gap-8">
-            <div>
-              <p class="text-xs italic text-faded">
-                Jun 2024 — Nov 2026
-              </p>
-
-              <p class="mt-2 text-[10px] uppercase tracking-wider text-olive" hidden>
-                Current Position
-              </p>
-            </div>
-
-            <div>
-              <h3 class="text-sm font-bold">
-                Software Engineer
-              </h3>
-
-              <p class="mt-1 text-xs italic text-olive">
-                Eneida, Grid Intelligence, S.A. · Coimbra, Portugal
-              </p>
-
-              <ul class="mt-4 list-disc space-y-3 pl-4 text-sm leading-6 text-[#514c3f] marker:text-olive">
-                <li>
-                  Work on DeepGrid, an operational analytics platform that grid operators use
-                  to monitor and control the low voltage electricity grid.
-                  Part of a six-person team, taking features from
-                  requirements through implementation and testing.
-                </li>
-                <li>
-                  Created the new DeepGrid web app with Next.js and React.
-                  It runs side by side with the legacy app, so pages
-                  move over one at a time without a rewrite.
-                </li>
-                <li>
-                  Built authentication with Keycloak (OIDC): token refresh,
-                  automatic retry on expired sessions and permission-based page access.
-                  Created the app’s typed fetch client and moved seven backend API clients onto it.
-                </li>
-                <li>
-                  Built interactive maps and diagram views for exploring large geographic datasets,
-                  using Leaflet and GeoJSON with clustering, layers and search.
-                </li>
-                <li>
-                  Contributed most of the company’s shared React component library.
-                  Migrated the legacy components and built new ones on Radix UI and Base UI, 
-                  with Storybook docs, Vitest tests and Chromatic visual review.
-                </li>
-                <li>
-                  Set up Sentry and Mixpanel, Docker and Kubernetes deployment, 
-                  and GitHub Actions workflows. Upgraded the stack to React 19 and TypeScript 6. 
-                  Wrote Claude Code skills for translations and end-to-end tests.
-                </li>
-                <li>
-                  Team Scrum Master since April 2026, alongside development:
-                  facilitating ceremonies, removing impediments and supporting continuous improvement.
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <div data-divider aria-hidden="true" class="border-t border-dotted border-line"></div>
-
-          <article class="grid gap-3 sm:grid-cols-[200px_1fr] sm:gap-8">
-            <p class="pt-1 text-xs italic text-faded">
-              Oct 2023 — Mar 2024
-            </p>
-
-            <div>
-              <h3 class="text-sm font-bold">
-                Software Developer Intern
-              </h3>
-
-              <p class="mt-1 text-xs italic text-olive">
-                Eneida, Grid Intelligence, S.A. · Coimbra, Portugal
-              </p>
-
-              <ul class="mt-4 list-disc space-y-3 pl-4 text-sm leading-6 text-[#514c3f] marker:text-olive">
-                <li>
-                  Developed a full-stack BackOffice application as part of a
-                  bachelor's degree internship, focusing on the design,
-                  architecture, and development of a distributed web application.
-                </li>
-
-                <li>
-                  Built the backend in C#/.NET 8, integrating GraphQL and REST
-                  APIs to enable communication between application components
-                  and external services. Implemented PostgreSQL data management
-                  and Docker Compose for containerized development and deployment.
-                </li>
-
-                <li>
-                  Developed the frontend with Next.js and Apollo GraphQL for
-                  data access, using Tailwind CSS and DaisyUI to create a
-                  responsive user interface.
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <div data-divider aria-hidden="true" class="border-t border-dotted border-line"></div>
-
-          <article class="grid gap-3 sm:grid-cols-[200px_1fr] sm:gap-8">
-            <p class="pt-1 text-xs italic text-faded">
-              Jan 2019 — Dec 2019
-            </p>
-
-            <div>
-              <h3 class="text-sm font-bold">
-                GIS / Mapping Intern
-              </h3>
-
-              <p class="mt-1 text-xs italic text-olive">
-                Cogis Networks · Boissy-Saint-Léger, France
-              </p>
-
-              <ul class="mt-4 list-disc space-y-3 pl-4 text-sm leading-6 text-[#514c3f] marker:text-olive">
-                <li>
-                  Created detailed indoor infrastructure maps for a GPS
-                  application using Adobe Illustrator, JOSM, and Mapbox.
-                </li>
-
-                <li>
-                  Completed three technical internship rotations in 2019,
-                  gaining over 14 weeks of hands-on experience in software
-                  and GIS projects.
-                </li>
-              </ul>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- Education -->
-      <section
-        aria-labelledby="education"
-        class="border-b border-line py-8"
-      >
-        <div class="mb-7">
-          <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-olive">
-            03 / Academic Record
-          </p>
-
-          <h2
-            id="education"
-            tabindex="-1"
-            class="font-editorial text-3xl focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive sm:text-4xl snap-start scroll-mt-12"
-          >
-            <a
-              href="#education"
-              class="focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive"
-              aria-label="Education - section permalink"
-            >
-              Education
-            </a>
-          </h2>
-        </div>
-
-        <div class="space-y-7">
-
-          <article class="grid gap-2 sm:grid-cols-[200px_1fr] sm:gap-8">
-            <p class="pt-1 text-xs italic text-faded">
-              2020 — 2024
-            </p>
-
-            <div>
-              <h3 class="text-sm font-bold">
-                BSc in Computer Engineering
-              </h3>
-
-              <p lang="pt" class="mt-1 text-xs italic text-faded">
-                Licenciatura em Engenharia Informática
-              </p>
-
-              <p lang="pt" lass="mt-2 text-sm leading-6 text-[#514c3f]">
-                Instituto Superior de Engenharia de Coimbra (ISEC)
-              </p>
-
-              <p lang="pt" class="text-xs text-olive">
-                Coimbra, Portugal
-              </p>
-            </div>
-          </article>
-
-          <div data-divider aria-hidden="true" class="border-t border-dotted border-line"></div>
-
-          <article class="grid gap-2 sm:grid-cols-[200px_1fr] sm:gap-8">
-            <p class="pt-1 text-xs italic text-faded">
-              2017 — 2020
-            </p>
-
-            <div>
-              <h3 lang="fr" class="text-sm font-bold">
-                Baccalauréat Professionnel
-              </h3>
-
-              <p class="mt-1 text-xs italic text-faded">
-                Digital Systems, Computer Networks &amp; Communication Systems
-              </p>
-
-              <p lang="fr" class="mt-2 text-sm leading-6 text-[#514c3f]">
-                Lycée Christophe Colomb
-              </p>
-
-              <p lang="fr" class="text-xs text-olive">
-                Sucy-en-Brie, France
-              </p>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- Technical skills -->
-      <section
-        aria-labelledby="skills"
-        class="border-b border-line py-8"
-      >
-        <div class="mb-6">
-          <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-olive">
-            04 / Technical Toolkit
-          </p>
-
-          <h2
-            id="skills"
-            tabindex="-1"
-            class="font-editorial text-3xl focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive sm:text-4xl snap-start scroll-mt-12"
-          >
-            <a
-              href="#skills"
-              class="focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive"
-              aria-label="Skills - section permalink"
-            >
-              Skills
-            </a>
-          </h2>
-        </div>
-
-        <div class="space-y-5">
-
-          <div>
-            <h3 class="mb-3 text-[10px] uppercase tracking-[0.2em] text-olive">
-              Development
-            </h3>
-
-            <ul class="flex flex-wrap gap-2">
-              <li class="border border-line px-3 py-2 text-xs">JavaScript</li>
-              <li class="border border-line px-3 py-2 text-xs">TypeScript</li>
-              <li class="border border-line px-3 py-2 text-xs">C# / .NET</li>
-              <li class="border border-line px-3 py-2 text-xs">Node.js</li>
-              <li class="border border-line px-3 py-2 text-xs">React</li>
-              <li class="border border-line px-3 py-2 text-xs">Next.js</li>
-              <li class="border border-line px-3 py-2 text-xs">Vite</li>
-              <li class="border border-line px-3 py-2 text-xs">HTML / CSS</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="mb-3 text-[10px] uppercase tracking-[0.2em] text-olive">
-              Frontend & Platform
-            </h3>
-
-            <ul class="flex flex-wrap gap-2">
-              <li class="border border-line px-3 py-2 text-xs">Storybook</li>
-              <li class="border border-line px-3 py-2 text-xs">Leaflet</li>
-              <li class="border border-line px-3 py-2 text-xs">Keycloak / OIDC</li>
-              <li class="border border-line px-3 py-2 text-xs">Sentry</li>
-              <li class="border border-line px-3 py-2 text-xs">Mixpanel</li>
-              <li class="border border-line px-3 py-2 text-xs">ECharts</li>
-              <li class="border border-line px-3 py-2 text-xs">Tailwind CSS</li>
-              <li class="border border-line px-3 py-2 text-xs">DaisyUI</li>
-              <li class="border border-line px-3 py-2 text-xs">next-intl</li>
-              <li class="border border-line px-3 py-2 text-xs">Radix UI</li>
-              <li class="border border-line px-3 py-2 text-xs">Base UI</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="mb-3 text-[10px] uppercase tracking-[0.2em] text-olive">
-              Testing &amp; Delivery
-            </h3>
-
-            <ul class="flex flex-wrap gap-2">
-              <li class="border border-line px-3 py-2 text-xs">Vitest</li>
-              <li class="border border-line px-3 py-2 text-xs">Testing Library</li>
-              <li class="border border-line px-3 py-2 text-xs">Playwright / Cucumber</li>
-              <li class="border border-line px-3 py-2 text-xs">Unit/E2E Testing</li>
-              <li class="border border-line px-3 py-2 text-xs">Git</li>
-              <li class="border border-line px-3 py-2 text-xs">GitHub Actions</li>
-              <li class="border border-line px-3 py-2 text-xs">Docker</li>
-              <li class="border border-line px-3 py-2 text-xs">Docker Compose</li>
-              <li class="border border-line px-3 py-2 text-xs">Kubernetes</li>
-              <li class="border border-line px-3 py-2 text-xs">CI/CD</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="mb-3 text-[10px] uppercase tracking-[0.2em] text-olive">
-              Data &amp; APIs
-            </h3>
-
-            <ul class="flex flex-wrap gap-2">
-              <li class="border border-line px-3 py-2 text-xs">PostgreSQL</li>
-              <li class="border border-line px-3 py-2 text-xs">GraphQL</li>
-              <li class="border border-line px-3 py-2 text-xs">REST APIs</li>
-              <li class="border border-line px-3 py-2 text-xs">Apollo GraphQL</li>
-              <li class="border border-line px-3 py-2 text-xs">Zustand</li>
-              <li class="border border-line px-3 py-2 text-xs">SWR</li>
-              <li class="border border-line px-3 py-2 text-xs">Zod</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="mb-3 text-[10px] uppercase tracking-[0.2em] text-olive">
-              Methods &amp; Tools
-            </h3>
-
-            <ul class="flex flex-wrap gap-2">
-              <li class="border border-line px-3 py-2 text-xs">Agile</li>
-              <li class="border border-line px-3 py-2 text-xs">Scrum</li>
-              <li class="border border-line px-3 py-2 text-xs">Kanban</li>
-              <li class="border border-line px-3 py-2 text-xs">Scrum Master</li>
-              <li class="border border-line px-3 py-2 text-xs">Adobe Illustrator</li>
-              <li class="border border-line px-3 py-2 text-xs">JOSM</li>
-              <li class="border border-line px-3 py-2 text-xs">Mapbox</li>
-              <li class="border border-line px-3 py-2 text-xs">Accessibility</li>
-              <li class="border border-line px-3 py-2 text-xs">AI-assisted development</li>
-              <li class="border border-line px-3 py-2 text-xs">Claude / Claude Code</li>
-              <li class="border border-line px-3 py-2 text-xs">GitHub Copilot</li>
-            </ul>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- Languages -->
-      <section
-        aria-labelledby="languages"
-        class="border-b border-line py-8"
-      >
-        <div class="mb-6">
-          <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-olive">
-            05 / Communication
-          </p>
-
-          <h2
-            id="languages"
-            tabindex="-1"
-            class="font-editorial text-3xl focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive sm:text-4xl snap-start scroll-mt-12"
-          >
-            <a
-              href="#languages"
-              class="focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive"
-              aria-label="Languages - section permalink"
-            >
-              Languages
-            </a>
-          </h2>
-        </div>
-
-        <dl class="space-y-3 text-sm">
-
-          <div class="flex flex-wrap justify-between gap-2 border-b border-dotted border-line pb-2">
-            <dt>Portuguese</dt>
-            <dd class="text-right italic text-faded">Native</dd>
-          </div>
-
-          <div class="flex flex-wrap justify-between gap-2 border-b border-dotted border-line pb-2">
-            <dt>English</dt>
-            <dd class="text-right italic text-faded">Upper-intermediate</dd>
-          </div>
-
-          <div class="flex flex-wrap justify-between gap-2 border-b border-dotted border-line pb-2">
-            <dt>French</dt>
-            <dd class="text-right italic text-faded">Fluent</dd>
-          </div>
-
-        </dl>
-      </section>
-
-      <!-- Certifications -->
-      <section aria-labelledby="certifications" class="py-8">
-        <div class="mb-6">
-          <p class="mb-2 text-[10px] uppercase tracking-[0.2em] text-olive">
-            06 / Distinctions
-          </p>
-
-          <h2
-            id="certifications"
-            tabindex="-1"
-            class="font-editorial text-3xl focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive sm:text-4xl snap-start scroll-mt-12"
-          >
-            <a
-              href="#certifications"
-              class="focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-olive"
-              aria-label="Certifications - section permalink"
-            >
-              Certifications
-            </a>
-          </h2>
-        </div>
-
-        <div class="space-y-6">
-
-          <article class="grid gap-2 sm:grid-cols-[80px_1fr] sm:gap-8">
-            <p class="text-xs italic text-faded">2024</p>
-
-            <div>
-              <h3 lang="pt" class="text-sm font-bold leading-6">
-                Licenciatura em Engenharia Informática: Ramo de Desenvolvimento de Aplicações
-              </h3>
-
-              <p lang="pt" class="mt-1 text-xs italic text-olive">
-                Instituto Superior de Engenharia de Coimbra (ISEC)
-              </p>
-            </div>
-          </article>
-
-          <div data-divider aria-hidden="true" class="border-t border-dotted border-line"></div>
-
-          <article class="grid gap-2 sm:grid-cols-[80px_1fr] sm:gap-8">
-            <p class="text-xs italic text-faded">2020</p>
-
-            <div>
-              <h3 lang="fr" class="text-sm font-bold leading-6">
-                Baccalauréat Professionnel: Systèmes Numériques
-              </h3>
-
-              <p lang="fr" class="mt-1 text-xs italic text-olive">
-                Mention Très Bien · Académie de Créteil
-              </p>
-            </div>
-          </article>
-
-          <div data-divider aria-hidden="true" class="border-t border-dotted border-line"></div>
-
-          <article class="grid gap-2 sm:grid-cols-[80px_1fr] sm:gap-8">
-            <p class="text-xs italic text-faded">2020</p>
-
-            <div>
-              <h3 lang="fr" class="text-sm font-bold leading-6">
-                Diplôme National du Brevet
-              </h3>
-
-              <p lang="fr" class="mt-1 text-xs italic text-olive">
-                Mention Bien · Académie de Créteil
-              </p>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- Footer -->
-      <footer class="mt-2 border-t-2 border-ink pt-5 text-center">
-        <p class="font-editorial text-2xl italic sm:text-3xl">
-          “Build with purpose. Improve continuously.”
-        </p>
-
-        <p class="mt-4 text-[9px] uppercase tracking-[0.2em] text-[#514c3f] sm:tracking-[0.3em]">
-          End of Record · Miguel Neves · 2026
-        </p>
-      </footer>
-
+      </div>
+      <a class="hint glass" href="#about" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
-  </main>
+  </section>
 
-  <p class="pb-6 text-center text-[10px] uppercase tracking-widest text-[#514c3f]">
-    Coimbra, Portugal · Filed with care
-  </p>
+  <section id="about" aria-labelledby="about-title">
+    <h2 class="title" id="about-title">About me</h2>
+    <p id="biography" class="biography">hi, i’m miguel, a <em>software engineer</em> with <strong>3+ years</strong> of experience. i build web apps with <code>react</code>, <code>typescript</code> and <code>next.js</code>. at my last job i started the company’s new <em>web app</em> from scratch, contributed most of the shared <em>component library</em>, and set up <em>ai tooling</em> for the team. i was also the <em>scrum master</em>.</p>
+  </section>
 
+  <!-- The scene stays behind everything. Its laptop screen grows until it is the page.
+       It only repeats the document above, so it is hidden from assistive technology. -->
+  <div id="stage" aria-hidden="true">
+    <div id="lamp"></div>
+    <div id="character">
+      <img id="character-sweater-hem" src="character/hem.webp" alt="" draggable="false">
+      <img id="character-body" src="character/body.webp" alt="" draggable="false">
+      <svg id="neck-shadow" viewBox="0 0 800 1365" aria-hidden="true">
+              <clipPath id="neck-clip">
+                <path d="M325.500 600H474.500L475.500 709.500H324.500Z" />
+              </clipPath>
+              <radialGradient id="chin-shadow-gradient">
+                <stop offset=".35" stop-color="#5a2c14" stop-opacity=".62" />
+                <stop offset=".7" stop-color="#6b3819" stop-opacity=".26" />
+                <stop offset="1" stop-color="#7a4520" stop-opacity="0" />
+              </radialGradient>
+              <g clip-path="url(#neck-clip)">
+                <ellipse
+                  id="chin-shadow"
+                  cx="400"
+                  cy="672"
+                  rx="150"
+                  ry="58"
+                  fill="url(#chin-shadow-gradient)"
+                />
+              </g>
+            </svg>
+      <img id="character-hands" src="character/hands.webp" alt="" draggable="false">
+      <div id="character-head">
+        <img id="character-head-still" src="character/head.webp" alt="" draggable="false">
+        <canvas id="character-head-canvas"></canvas>
+      </div>
+    </div>
+    <div id="screen">
+      <div id="screen-tint"></div>
+      <p id="lit-biography" class="biography"></p>
+      <p id="talk"><em>let’s talk</em></p>
+    </div>
+  </div>
+
+  <section id="experience" aria-labelledby="experience-title">
+    <p class="print profile">Software engineer with 3+ years of experience in energy software. Created the new web app for DeepGrid and contributed most of the component library behind it. Started full-stack with C# and .NET, and also worked as the team’s Scrum Master.</p>
+    <h2 class="title" id="experience-title">Experience</h2>
+    <article class="row job">
+      <header>
+        <h3>Software Engineer</h3>
+        <p class="by">Eneida, Coimbra, Portugal<br>Jun 2024 to Nov 2026</p>
+      </header>
+      <div class="text">
+        <p class="lead">Worked on DeepGrid, the platform grid operators use to monitor and control the low voltage electricity grid. Six-person team, from requirements through implementation and testing.</p>
+        <ul>
+          <li>Created the new DeepGrid web app in Next.js. It ran beside the older app, so pages could move over one at a time without a rewrite.</li>
+          <li>Built sign-in and permissions with Keycloak, and a typed fetch client now used by seven backend API clients.</li>
+          <li>Built the interactive network map with Leaflet, and most of the feature that helps operators find high voltage faults.</li>
+          <li>Contributed most of the shared React component library, with Storybook docs, Vitest tests and Chromatic visual review.</li>
+          <li>Set up Sentry, Mixpanel, Docker, Kubernetes and GitHub Actions. Upgraded to React 19 and TypeScript 6.</li>
+          <li>Wrote Claude Code skills for translations and end-to-end tests.</li>
+          <li>Scrum Master from April to November 2026: ran two-week sprints, led planning poker and removed impediments.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="row job">
+      <header>
+        <h3>Software Developer Intern</h3>
+        <p class="by">Eneida, Coimbra, Portugal<br>Oct 2023 to Mar 2024</p>
+      </header>
+      <div class="text">
+        <p class=lead>Developed a full-stack back-office application for the bachelor’s degree internship.</p>
+        <p>C# and .NET 8, with GraphQL and REST APIs over PostgreSQL. Next.js on the frontend.</p>
+      </div>
+    </article>
+    <article class="row job">
+      <header>
+        <h3>GIS / Mapping Intern</h3>
+        <p class="by">Cogis Networks, Boissy-Saint-Léger, France<br>Jan 2019 to Dec 2019</p>
+      </header>
+      <div class="text">
+        <p class=lead>Drew indoor infrastructure maps for a GPS application with Adobe Illustrator, JOSM and Mapbox.</p>
+        <p>Three internship rotations, over 14 weeks in total.</p>
+      </div>
+    </article>
+    <article class="row job">
+      <header>
+        <h3>IT Intern</h3>
+        <p class="by">Planon, Noisy-le-Grand, France<br>Mar 2018 to Apr 2018</p>
+      </header>
+      <div class="text">
+        <p class="lead">Installed and configured Windows on employees’ PCs using UEFI, so workstations were standardised and compatible.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 class="title" id="projects-title">My own projects</h2>
+    <article class="row project">
+      <header>
+        <h3>Brickle</h3>
+        <p class="by">React and TypeScript, since November 2026<span class="print">. github.com/18Miguel/brickle</span></p>
+      </header>
+      <div class="text">
+        <p class=lead>I’m building a small set of accessible React components, one brick at a time. Brickle handles the behaviour, and every pixel stays yours.</p>
+        <p>The wall is still going up, so I’ve stopped counting the bricks. They’re on npm with a docs site, work from React Server Components and are tested for accessibility.</p>
+        <p class="links"><a href="https://brickle-green.vercel.app/" target="_blank" rel="noopener" aria-label="Brickle docs (opens in a new tab)">Docs</a> <a href="https://github.com/18Miguel/brickle" target="_blank" rel="noopener" aria-label="Brickle source (opens in a new tab)">Source</a> <a href="https://www.npmjs.com/package/@brickle/react" target="_blank" rel="noopener" aria-label="Brickle on npm (opens in a new tab)">npm</a></p>
+      </div>
+    </article>
+    <article class="row project">
+      <header>
+        <h3>MiEOW TV</h3>
+        <p class="by">A Jellyfin client in React Native and TypeScript, since December 2026<span class="print">. github.com/18Miguel/mieow-tv</span></p>
+      </header>
+      <div class="text">
+        <p class=lead>I made an app for browsing and watching my own films on a Samsung TV. You drive all of it with the remote.</p>
+        <p>A full player with audio, subtitle and quality choices, in English or Portuguese. It’s a first pre-release, tested on exactly one TV: mine. :)</p>
+        <figure>
+        <img src="images/mieow-tv-home.webp" width="1280" height="720" loading="lazy" alt="MiEOW TV’s home screen. The film Sintel fills the background, with its title, year and summary. Below are rows of films to continue and the latest films.">
+        <figcaption>MiEOW TV on a 2024 Samsung TV. Films shown, cropped: <a href="https://durian.blender.org" target="_blank" rel="noopener" aria-label="Sintel (opens in a new tab)">Sintel</a>, <a href="https://www.bigbuckbunny.org" target="_blank" rel="noopener" aria-label="Big Buck Bunny (opens in a new tab)">Big Buck Bunny</a> and <a href="https://mango.blender.org" target="_blank" rel="noopener" aria-label="Tears of Steel (opens in a new tab)">Tears of Steel</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener" aria-label="CC BY 3.0 (opens in a new tab)">CC BY 3.0</a>. <a href="https://www.elephantsdream.org" target="_blank" rel="noopener" aria-label="Elephants Dream (opens in a new tab)">Elephants Dream</a>, © Blender Foundation / Netherlands Media Art Institute, <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener" aria-label="CC BY 2.5 (opens in a new tab)">CC BY 2.5</a>.</figcaption>
+        </figure>
+        <p class="links"><a href="https://github.com/18Miguel/mieow-tv" target="_blank" rel="noopener" aria-label="MiEOW TV source (opens in a new tab)">Source</a> <a href="https://github.com/18Miguel/mieow-tv/blob/main/docs/screenshots.md" target="_blank" rel="noopener" aria-label="More screenshots (opens in a new tab)">More screenshots</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="education" aria-labelledby="education-title">
+    <h2 class="title" id="education-title">Education</h2>
+    <article class="row study">
+      <header>
+        <h3>BSc in Computer Engineering</h3>
+        <p class="by">2020 to 2024</p>
+      </header>
+      <div class="text">
+        <p lang="pt">Licenciatura em Engenharia Informática, Ramo de Desenvolvimento de Aplicações</p>
+        <p class="by"><span lang="pt">Instituto Superior de Engenharia de Coimbra (ISEC)</span>, Portugal</p>
+      </div>
+    </article>
+    <article class="row study">
+      <header>
+        <h3 lang="fr">Baccalauréat Professionnel, Systèmes Numériques</h3>
+        <p class="by">2017 to 2020</p>
+      </header>
+      <div class="text">
+        <p>Digital systems, computer networks and communication systems. <span lang="fr">Mention Très Bien</span> (highest honours).</p>
+        <p class="by"><span lang="fr">Lycée Christophe Colomb, Sucy-en-Brie, Académie de Créteil</span>, France</p>
+      </div>
+    </article>
+    <article class="row study">
+      <header>
+        <h3 lang="fr">Diplôme National du Brevet</h3>
+        <p class="by">2017</p>
+      </header>
+      <div class="text">
+        <p><span lang="fr">Mention Bien</span> (honours).</p>
+        <p class="by"><span lang="fr">Académie de Créteil</span>, France</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 class="title" id="skills-title">Skills</h2>
+    <p class="note">The filled ones are my strongest.</p>
+    <article class="row skill">
+      <header>
+        <h3>Development</h3>
+      </header>
+      <div class="text">
+        <ul class="chips">
+          <li><b>TypeScript</b><span class="unseen"> (strongest)</span></li>
+          <li><b>React</b><span class="unseen"> (strongest)</span></li>
+          <li>C# / .NET</li>
+          <li><b>Next.js</b><span class="unseen"> (strongest)</span></li>
+          <li><b>JavaScript</b><span class="unseen"> (strongest)</span></li>
+          <li><b>Node.js</b><span class="unseen"> (strongest)</span></li>
+          <li>Vite</li>
+          <li><b>HTML / CSS</b><span class="unseen"> (strongest)</span></li>
+        </ul>
+      </div>
+    </article>
+    <article class="row skill">
+      <header>
+        <h3>Frontend and platform</h3>
+      </header>
+      <div class="text">
+        <ul class="chips">
+          <li><b>Tailwind CSS</b><span class="unseen"> (strongest)</span></li>
+          <li>Sentry</li>
+          <li><b>Radix UI</b><span class="unseen"> (strongest)</span></li>
+          <li><b>Base UI</b><span class="unseen"> (strongest)</span></li>
+          <li>Mixpanel</li>
+          <li><b>Storybook</b><span class="unseen"> (strongest)</span></li>
+          <li><b>Leaflet</b><span class="unseen"> (strongest)</span></li>
+          <li>ECharts</li>
+          <li>next-intl</li>
+          <li><b>Keycloak / OIDC</b><span class="unseen"> (strongest)</span></li>
+          <li>DaisyUI</li>
+        </ul>
+      </div>
+    </article>
+    <article class="row skill">
+      <header>
+        <h3>Testing and delivery</h3>
+      </header>
+      <div class="text">
+        <ul class="chips">
+          <li><b>Vitest</b><span class="unseen"> (strongest)</span></li>
+          <li><b>Testing Library</b><span class="unseen"> (strongest)</span></li>
+          <li>Playwright / Cucumber</li>
+          <li><b>Git</b><span class="unseen"> (strongest)</span></li>
+          <li><b>GitHub Actions</b><span class="unseen"> (strongest)</span></li>
+          <li><b>Unit Testing</b><span class="unseen"> (strongest)</span></li>
+          <li>E2E Testing</li>
+          <li>CI/CD</li>
+          <li><b>Docker</b><span class="unseen"> (strongest)</span></li>
+          <li>Docker Compose</li>
+          <li>Kubernetes</li>
+        </ul>
+      </div>
+    </article>
+    <article class="row skill">
+      <header>
+        <h3>Data and APIs</h3>
+      </header>
+      <div class="text">
+        <ul class="chips">
+          <li><b>REST APIs</b><span class="unseen"> (strongest)</span></li>
+          <li>GraphQL</li>
+          <li>Apollo GraphQL</li>
+          <li><b>SWR</b><span class="unseen"> (strongest)</span></li>
+          <li><b>Zod</b><span class="unseen"> (strongest)</span></li>
+          <li>PostgreSQL</li>
+          <li>Zustand</li>
+        </ul>
+      </div>
+    </article>
+    <article class="row skill">
+      <header>
+        <h3>Methods and tools</h3>
+      </header>
+      <div class="text">
+        <ul class="chips">
+          <li><b>Scrum Master</b><span class="unseen"> (strongest)</span></li>
+          <li><b>Scrum</b><span class="unseen"> (strongest)</span></li>
+          <li><b>Agile</b><span class="unseen"> (strongest)</span></li>
+          <li>Kanban</li>
+          <li><b>Accessibility</b><span class="unseen"> (strongest)</span></li>
+          <li><b>AI-assisted development</b><span class="unseen"> (strongest)</span></li>
+          <li><b>Claude / Claude Code</b><span class="unseen"> (strongest)</span></li>
+          <li>GitHub Copilot</li>
+          <li>Mapbox</li>
+          <li>JOSM</li>
+          <li>Adobe Illustrator</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="languages" aria-labelledby="languages-title">
+    <h2 class="title" id="languages-title">Languages</h2>
+    <dl class="row langs">
+      <div><dt>Portuguese</dt> <dd>Native</dd></div>
+      <div><dt>French</dt> <dd>Fluent</dd></div>
+      <div><dt>English</dt> <dd>Upper-intermediate</dd></div>
+    </dl>
+    <p class="save"><button class="button" id="save" type="button">Save as PDF</button></p>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="beside" id="bye">
+      <div class="words">
+        <h2 id="contact-title">Thanks for reading</h2>
+        <p class="facts">Let’s talk. <br><a href="mailto:miguel.ferreira.neves.pro@gmail.com">miguel.ferreira.neves.pro@gmail.com</a></p>
+        <div class="actions">
+          <a class="button main" href="mailto:miguel.ferreira.neves.pro@gmail.com">Email Me</a>
+          <a class="button" href="https://www.linkedin.com/in/miguelf-neves/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a>
+          <a class="button" href="https://github.com/18Miguel/" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 </body>
 </html>

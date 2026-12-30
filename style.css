@@ -1,0 +1,172 @@
+/* Two editions. Morning is sage with terracotta, evening is forest green with an amber lamp. */
+:root {
+  color-scheme: light;
+  --room: #dfe7d3; --ink: #22301f; --soft: #465541; --on-ink: #f7faef; --fill: #22301f1a; --chip: #f9fcf199; --chip-line: #5f755840;
+  --glass: #f7faefb8; --glass-line: #ffffffb0; --glass-solid: #f7faef; --shadow: #2f452a22;
+  --accent: #1f6340; --accent-warm: #963b17; --lamp: #dfe7d300;
+  --tint: linear-gradient(170deg, #d3e4c8, #e2ebd2 45%, #f0e6cd);
+  --page: radial-gradient(48% 42% at 78% 0, #f2dcbb, #f2dcbb00), radial-gradient(55% 48% at 14% 6%, #c6dcbc, #c6dcbc00), radial-gradient(38% 34% at 6% 100%, #cfe0cd, #cfe0cd00), radial-gradient(44% 30% at 74% 100%, #ecdcc0, #ecdcc000), #e4ebd6;
+  --sans: Inter, system-ui, sans-serif; --serif: "Instrument Serif", Georgia, serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --edge: max(8.85vw, 50vw - 700px, env(safe-area-inset-left));
+  /* The scene's measurements. scripts/layout.js reads the design size, --portrait and his centre (--him, through #stage) from here. */
+  --design-width: 1440; --design-height: 900; --frame-aspect: 1.75; --frame-minimum: 800; --portrait: 0;
+  --frame: min(100vw, max(100vh * var(--frame-aspect), var(--frame-minimum) * 1px)); --unit: min(100vw / var(--design-width), 100vh / var(--design-height));
+  /* On wide screens he stands right of the middle of the frame, so the words beside him have room. */
+  --him: calc(50vw + var(--frame) * .08);
+}
+:root[data-edition="evening"] {
+  color-scheme: dark;
+  --room: #24453a; --ink: #f1f2dd; --soft: #c8d8c1; --on-ink: #1c382f; --fill: #f1f2dd1f; --chip: #f1f2dd12; --chip-line: #f1f2dd2e;
+  --glass: #345a4cb8; --glass-line: #ffffff24; --glass-solid: #345a4c; --shadow: #0006;
+  --accent: #c5e59a; --accent-warm: #ffbe8f; --lamp: #f0b35c4d;
+  --tint: linear-gradient(170deg, #305846, #2b5143 45%, #234640);
+  --page: radial-gradient(48% 42% at 78% 0, #42522f, #42522f00), radial-gradient(55% 48% at 14% 6%, #2c5845, #2c584500), radial-gradient(38% 34% at 6% 100%, #1d4744, #1d474400), radial-gradient(44% 30% at 74% 100%, #3a4f33, #3a4f3300), #24453a;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--room); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.0625rem/1.55 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+main { position: relative; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2 { font-weight: 500; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+h3 { font-size: 1.375rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; }
+em { font: italic 400 1.1em/1 var(--serif); letter-spacing: -.01em; }
+.print { display: none; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root:not([data-controls]) :is(#edition, .save) { display: none; }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 9; padding: 12px 20px; border-radius: 99px; background: var(--ink); color: var(--on-ink); } .skip:focus { top: 16px; }
+
+/* Controls */
+.glass { background: var(--glass); backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); box-shadow: inset 0 0 0 1px var(--glass-line), 0 8px 28px var(--shadow); }
+.bar { position: fixed; z-index: 5; top: max(14px, env(safe-area-inset-top)); left: 50%; translate: -50% 0; display: flex; gap: 4px; padding: 4px; border-radius: 99px; font-size: .9375rem; font-weight: 500; }
+.bar > * { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 16px; border-radius: 99px; text-decoration: none; white-space: nowrap; transition: background .2s, transform .2s; }
+.bar [aria-current] { background: var(--fill); }
+#edition { padding: 0; } #edition svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-edition="evening"] .sun, :root:not([data-edition="evening"]) .moon { display: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.button { display: inline-grid; place-items: center; min-height: 48px; padding: 0 22px; border-radius: 99px; background: var(--fill); font-weight: 500; font-size: 1rem; text-decoration: none; white-space: nowrap; transition: background .2s, transform .2s; }
+.button.main { background: var(--ink); color: var(--on-ink); }
+@media (hover: hover) { .bar > :hover:not([aria-current]) { background: color-mix(in srgb, var(--fill) 45%, #0000); } .button:hover { transform: scale(1.04); } }
+.button:active, .bar > :active { transform: scale(.96); }
+
+/* The words shared by the document and the laptop */
+.biography strong { font-weight: 600; background: linear-gradient(90deg, var(--accent), var(--accent-warm)); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.biography code { display: inline-block; padding: .3em .6em; border-radius: 9em; font: 400 .78em/1 var(--mono); background: var(--chip); box-shadow: inset 0 0 0 1px var(--chip-line); vertical-align: .03em; }
+
+/* The scene. Everything under [data-scene] applies only while it runs; the rest is the document on its own.
+   :where() keeps those selectors as light as the plain ones, so the order in this file decides. */
+:root:not([data-scene]) :is(#stage, .hint, .portrait) { display: none; }
+[data-scene="starting"] #stage > * { visibility: hidden; }
+/* The padding moves nothing here: it is where scripts/layout.js reads his centre in pixels. */
+#stage { position: fixed; inset: 0 0 auto; padding-left: var(--him); height: 100vh; height: 100lvh; overflow: hidden; background: var(--room); transition: background .4s; }
+#lamp { position: absolute; inset: 0; background: radial-gradient(calc(var(--frame) * .4) 56% at var(--him) 46%, var(--lamp), #0000); }
+#character, #screen { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#character > *, #character-head > * { position: absolute; display: block; user-select: none; }
+#character-body { left: 0; top: 41.3919%; width: 100%; height: 58.6081%; }
+#character-sweater-hem { left: 0; top: 99.6%; width: 100%; height: 40%; }
+#neck-shadow { inset: 0; width: 100%; height: 100%; overflow: hidden; }
+/* scripts/artboard.js places his head and its shadow, and scripts/head-renderer.js the canvas. */
+#character-head { inset: 0; }
+#character-hands { left: 0; top: 83.1369%; width: 100%; height: 12.4676%; }
+#character-head-still { left: 12.8%; top: 9.7114%; width: 74.4%; height: 43.6044%; }
+#character-head-canvas { opacity: 0; }
+#screen { width: 100%; height: 100%; background: var(--page); overflow: hidden; }
+#screen-tint { position: absolute; inset: 0; background: var(--tint); }
+#lit-biography { position: absolute; left: 0; right: 0; margin: 0 auto; top: 50%; transform: translateY(-50%); width: min(82.3vw, 25.5em, 130vh); font-size: calc(52 * var(--unit)); line-height: 1.42; letter-spacing: -.012em; }
+#lit-biography .word { white-space: nowrap; }
+#talk { position: absolute; inset: 0; display: grid; place-content: center; font-size: calc(190 * var(--unit)); line-height: 1; visibility: hidden; }
+
+/* The words beside him */
+.beside { padding: max(120px, 16vh) var(--edge) 0; } #bye { padding-bottom: max(120px, 16vh); }
+.beside h1, .beside h2 { font-size: clamp(2.5rem, var(--frame) * .043, 6rem); }
+.role { font: italic 400 clamp(2rem, var(--frame) * .033, 4.6rem)/1.15 var(--serif); letter-spacing: -.015em; }
+.facts { margin: 20px 0 26px; color: var(--soft); }
+:where([data-scene]) #top { height: calc(var(--opening, 1) * 100vh); height: calc(var(--opening, 1) * 100lvh); }
+:where([data-scene]) #contact { height: calc(var(--ending, 1) * 100vh); height: calc(var(--ending, 1) * 100lvh); }
+:where([data-scene]) :is(#top, #contact) { position: relative; z-index: 1; pointer-events: none; }
+:where([data-scene]) .beside { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; padding: 0 0 0 max(50vw - var(--frame) * .448, env(safe-area-inset-left)); }
+:where([data-scene]) .beside a { pointer-events: auto; } :where([data-scene]) .beside.is-away a { pointer-events: none; }
+:where([data-scene]) .words { width: calc(var(--frame) * .31); }
+:where([data-scene]) .portrait { position: absolute; right: 0; top: 0; width: 60%; height: 100%; }
+/* The laptop shows this section, so its own words are invisible but stay where the laptop's can be read. */
+:where([data-scene]) #about { position: absolute; left: 0; top: calc(var(--about, 0) * 100vh); top: calc(var(--about, 0) * 100lvh); width: 100%; height: 100vh; height: 100lvh; display: grid; place-content: center; padding: 0 var(--edge); opacity: 0; pointer-events: none; }
+/* The goodbye fades in late, so jumping to it goes past its own place, to where it can be read. */
+:where([data-scene]) #bye { padding-bottom: 0; } :where([data-scene]) #contact-title { scroll-margin: -180vh 0 180vh; }
+.hint { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); display: grid; place-items: center; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; animation: bounce 1.8s infinite; }
+.hint svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes bounce { 0%, 55%, 100% { translate: 0 0; animation-timing-function: cubic-bezier(.2, .7, .4, 1); } 25% { translate: 0 -16px; animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 70% { translate: 0 -5px; animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 82% { translate: 0 0; } }
+
+/* The page */
+#about, #experience, #projects, #education, #skills, #languages { padding: 0 var(--edge); }
+#experience, #projects, #education, #skills, #languages { position: relative; z-index: 1; }
+#experience { padding-top: max(92px, 9vh); }
+.title { padding-top: clamp(110px, 17vh, 190px); }
+#experience > .title { padding-top: 0; }
+#about .biography { max-width: 40rem; margin-top: 28px; font-size: 1.25rem; line-height: 1.6; }
+h2.title { font-size: clamp(2.75rem, 6.4vw, 7rem); }
+.by { color: var(--soft); }
+.row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px 40px; padding-top: clamp(52px, 8vh, 84px); }
+.skill { padding-top: 44px; }
+header .by { margin-top: 6px; } .text { max-width: 40rem; }
+.row .lead { font-size: 1.25rem; line-height: 1.45; letter-spacing: -.01em; }
+.text .lead ~ p { margin-top: 10px; color: var(--soft); }
+.text ul:not(.chips) { margin-top: 12px; padding-left: 1.1em; color: var(--soft); } .text li + li { margin-top: 6px; }
+.text .links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 8px; } .links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 500; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+figure { margin-top: 26px; } figure img { display: block; width: 100%; height: auto; border-radius: 18px; } figcaption { margin-top: 10px; font-size: .8125rem; line-height: 1.5; color: var(--soft); }
+.note { margin-top: 18px; color: var(--soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; } .chips li { padding: .5em .9em; border-radius: 9em; font: 400 .875rem/1.3 var(--mono); background: var(--chip); box-shadow: inset 0 0 0 1px var(--chip-line); }
+.chips li + li { margin: 0; } .chips li:has(b) { background: var(--ink); color: var(--on-ink); box-shadow: none; } .chips b { font-weight: 500; }
+.langs { grid-template-columns: repeat(3, 1fr); } .langs dt { font-size: 1.375rem; font-weight: 600; letter-spacing: -.015em; } .langs dd { margin: 4px 0 0; color: var(--soft); }
+.save { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 84px 0 max(110px, 12vh); color: var(--soft); } .save .button { color: var(--ink); }
+
+@media (max-aspect-ratio: 1) {
+  :root { --edge: 24px; --portrait: 1; --him: 50%; }
+  .bar { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); }
+  :where([data-scene]) .beside { align-items: flex-start; padding: 0 24px; } :where([data-scene]) .words { position: absolute; top: max(32px, env(safe-area-inset-top)); left: 24px; width: calc(100% - 48px); }
+  .beside h1, .beside h2 { font-size: clamp(2.25rem, 10.500vw, 5rem); } .role { font-size: clamp(1.75rem, 7.8vw, 3.8rem); }
+  .facts { margin: 8px 0 14px; } .hint { display: none; }
+  #lamp { background: radial-gradient(70% 40% at 50% 56%, var(--lamp), #0000); }
+  #lit-biography { left: 24px; right: 24px; width: auto; margin: 0; top: 56px; transform: none; font-size: min(6.1vw, 3.3vh); line-height: 1.5; }
+  #experience { padding-top: 64px; } .save { padding-bottom: 110px; }
+  #talk { inset: 0 0 auto; height: 65vw; font-size: 17vw; padding-top: 5vw; }
+}
+@media (max-width: 760px) {
+  .row { grid-template-columns: 1fr; gap: 12px; padding-top: 48px; } .skill { padding-top: 34px; } .langs { gap: 22px; }
+}
+@media (max-width: 480px) {
+  .bar > * { padding: 0 13px; }
+  .beside .button { padding: 0 17px; min-height: 44px; }
+}
+@media (max-width: 350px) { .bar > * { padding: 0 9px; font-size: .875rem; } .beside .button { padding: 0 13px; font-size: .9375rem; } .facts { font-size: .9375rem; line-height: 1.4; } :where([data-scene]) .words { top: 22px; } }
+@media (max-height: 520px) and (min-aspect-ratio: 1) { .hint { display: none; }
+  .beside h1, .beside h2 { font-size: 2.125rem; } .role { font-size: 1.625rem; } .facts { margin: 8px 0 12px; font-size: .9375rem; line-height: 1.4; } :where([data-scene]) .words { width: 35vw; } .beside .button { min-height: 44px; padding: 0 13px; font-size: .9375rem; } .actions { gap: 6px; } :where([data-scene]) .actions { flex-wrap: nowrap; }
+}
+
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--glass-solid); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@media (prefers-contrast: more) { :root, :root[data-edition] { --soft: var(--ink); --glass: var(--glass-solid); --chip-line: currentColor; --glass-line: currentColor; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } .button:hover, .button:active, .bar > * { transform: none !important; } }
+@media (forced-colors: active) { .chips li, .button, .glass { border: 1px solid; } .chips li:has(b) { border-width: 3px; } .bar [aria-current] { text-decoration: underline; } }
+
+/* The printed CV: the same text, one plain column. */
+@page { size: A4; margin: 13mm 15mm; }
+@media print {
+  :root, :root[data-edition] { color-scheme: light; --ink: #000; --soft: #000; --on-ink: #000; }
+  * { background: none !important; box-shadow: none !important; }
+  html, body { font: 9.4pt/1.36 Arial, Helvetica, sans-serif; color: #000; }
+  .bar, .skip, .unseen, .portrait, #stage, #about, .hint, .actions, .links, figure, .note, .save, #contact { display: none !important; }
+  .print { display: block; } span.print { display: inline; }
+  main { display: flex; flex-direction: column; }
+  main > section, #top .beside { display: contents !important; }
+  #top .words { position: static; width: auto; } .profile { margin-top: 5pt; }
+  h1, h2.title, h3, .role, em { font: 700 10pt/1.3 Arial, Helvetica, sans-serif; letter-spacing: 0; }
+  .beside h1 { font-size: 20pt; line-height: 1.1; } .role { font-size: 11.5pt; } .facts { margin: 0; } .facts br { display: none; }
+  h2.title { font-size: 12pt; margin: 9pt 0 1pt; padding: 0 0 1.5pt; border-bottom: .75pt solid #000; break-after: avoid; }
+  .row, .title { display: block; padding: 4pt 0 0; break-inside: avoid; } .text { max-width: none; }
+  .row .lead { font: inherit; margin: 1pt 0 0; max-width: none; letter-spacing: 0; } .text .lead ~ p, header .by { margin: 0; max-width: none; }
+  .text ul:not(.chips) { margin: 1pt 0 0; } .text li + li { margin-top: 0; }
+  .skill { padding-top: 2pt; } .skill :is(header, h3, .text, .chips, li) { display: inline; padding: 0; font-size: inherit; font-family: inherit; line-height: inherit; } .skill h3::after { content: ": "; } .chips li { color: #000 !important; } .chips li:not(:last-child)::after { content: ", "; } .chips b { font-weight: 400; }
+  .langs { display: block; } .langs :is(div, dt, dd) { display: inline; font: inherit; } .langs dd::before { content: "("; } .langs dd::after { content: ")"; } .langs div:not(:last-child)::after { content: ", "; }
+}
